@@ -3,6 +3,7 @@ import { useSite } from '../context/SiteContext';
 import { PAGE_CONTENT } from '../data/pageContent';
 import { relatedNavForSlug, menusToNavGroups, NAV_GROUPS } from '../data/navigation';
 import { HERO_IMAGE_KEYS } from '../data/siteImagePlacements';
+import { SCHOOL_RULES_FOOTER, SCHOOL_RULES_SECTIONS } from '../data/schoolRules';
 import { PageHero } from '../components/public/PageHero';
 import { ActivityFoldersView } from '../components/public/ActivityFoldersView';
 import { SafeImage } from '../components/common/SafeImage';
@@ -878,55 +879,43 @@ export const InfoPage: React.FC<InfoPageProps> = ({ slug }) => {
             {/* Rules and Regulations */}
             {slug === 'fees/rules' && (
               <div className="space-y-6">
-                <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-sm space-y-5">
+                <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-sm space-y-6">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-[#d4e8dc] text-[#005530] flex items-center justify-center">
                       <ShieldCheck className="w-5 h-5" />
                     </div>
                     <div>
-                      <h2 className="text-xl font-bold font-heading text-[#005530]">Rules and Regulations</h2>
-                      <p className="text-xs text-slate-500">Fee payment rules and school regulations for families</p>
+                      <h2 className="text-xl font-bold font-heading text-[#005530]">School Rules and Regulations</h2>
+                      <p className="text-xs text-slate-500">Official school rules for families of Ibn Seena English High School</p>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-4">
-                    {[
-                      {
-                        title: 'Fee payment schedule',
-                        body: 'Tuition and transport fees are collected term-wise as announced in Fee Notices. First Term fees for 2026–27 must be settled as per the published schedule. Keep receipts for every payment.',
-                      },
-                      {
-                        title: 'Admission fee advance',
-                        body: 'At admission, an advance of two months’ fees is collected in cash only, with the documents listed under Vacancy & Admissions. Registration / admission charges are non-refundable unless a circular states otherwise.',
-                      },
-                      {
-                        title: 'Late payment',
-                        body: 'Pay on or before the due date in Fee Notices. After the due date a reminder is issued. Late fees or temporary withholding of report cards / certificates may apply as per the current circular.',
-                      },
-                      {
-                        title: 'Sibling concession',
-                        body: 'A tuition concession may be offered for the third and subsequent sibling studying at the same time, subject to that year’s policy. Transport and one-time fees are usually charged in full. Confirm with accounts.',
-                      },
-                      {
-                        title: 'Accounts office',
-                        body: 'Accounts assists during school working hours (Monday to Thursday as published). For written queries, include the student’s full name, class, and receipt number.',
-                      },
-                      {
-                        title: 'General school regulations',
-                        body: 'Wear the approved uniform, arrive on time for assembly, and follow classroom and bus safety rules. Leave applications go through the class teacher / office. Mobile phones and prohibited items need permission. Serious misconduct is handled under school discipline policy.',
-                      },
-                    ].map((item) => (
-                      <article key={item.title} className="rounded-2xl border border-[#b7d0c4] bg-[#e6f0eb]/40 p-5">
-                        <h3 className="font-bold font-heading text-[#005530] text-base">{item.title}</h3>
-                        <p className="text-sm text-slate-600 mt-2 leading-relaxed">{item.body}</p>
+                  <div className="space-y-4">
+                    {SCHOOL_RULES_SECTIONS.map((section) => (
+                      <article key={section.id} className="rounded-2xl border border-[#b7d0c4] bg-[#e6f0eb]/35 p-5 sm:p-6">
+                        <h3 className="font-bold font-heading text-[#005530] text-base sm:text-lg">{section.title}</h3>
+                        <ol className="mt-3 space-y-2.5 list-decimal pl-5 text-sm text-slate-700 leading-relaxed">
+                          {section.items.map((item, index) => (
+                            <li key={`${section.id}-${index}`} className="pl-1">{item}</li>
+                          ))}
+                        </ol>
                       </article>
                     ))}
                   </div>
 
+                  <div className="rounded-2xl border border-[#b7d0c4] bg-white p-5 space-y-2">
+                    {SCHOOL_RULES_FOOTER.map((line) => (
+                      <p key={line} className="text-sm font-semibold text-[#005530] leading-relaxed">
+                        {line}
+                      </p>
+                    ))}
+                    <p className="text-xs text-slate-500 pt-2">— Principal</p>
+                  </div>
+
                   <div className="rounded-2xl bg-[#005530] text-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-white/70">Latest circulars</p>
-                      <p className="text-sm mt-1 text-white/90">Check Fee Notices for exact due dates each term.</p>
+                      <p className="text-xs font-bold uppercase tracking-wider text-white/70">Notices & circulars</p>
+                      <p className="text-sm mt-1 text-white/90">Check Fee Notices for fee dates and other official updates.</p>
                     </div>
                     <button
                       type="button"

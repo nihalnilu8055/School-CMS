@@ -315,33 +315,8 @@ export const PAGE_CONTENT: Record<string, InfoPageContent> = {
   'fees/rules': {
     title: 'Rules and Regulations',
     eyebrow: 'Fees & Transport',
-    intro: 'Fee payment rules and school regulations for families at Ibn Seena English High School. Always follow the latest Fee Notice for exact due dates.',
-    sections: [
-      {
-        heading: 'Fee payment schedule',
-        body: 'Tuition and transport fees are collected term-wise as announced in the Fee Notices. First Term fees for 2026–27 must be settled as per the published schedule (see Fee Notices). Online payment may be available when the portal is open. Keep receipts for every payment.',
-      },
-      {
-        heading: 'Admission fee advance',
-        body: 'At the time of admission, an advance of two months’ fees is collected in cash only, along with the required documents listed under Vacancy & Admissions. Registration / admission charges are non-refundable unless a circular states otherwise.',
-      },
-      {
-        heading: 'Late payment',
-        body: 'Parents are requested to pay on or before the due date published in Fee Notices. After the due date, a reminder is issued. Late fees or temporary withholding of report cards / certificates may apply as per the current circular.',
-      },
-      {
-        heading: 'Sibling concession',
-        body: 'A concession on tuition may be offered for the third and subsequent sibling studying at the same time, subject to school policy for that academic year. Transport and one-time fees are usually charged in full. Confirm the current concession with the accounts office.',
-      },
-      {
-        heading: 'Accounts office',
-        body: 'The accounts desk assists with fee queries during school working hours (Monday to Thursday as published). For written queries, contact the school office with the student’s full name, class, and receipt number.',
-      },
-      {
-        heading: 'General school regulations',
-        body: 'Students must wear the approved school uniform, arrive on time for assembly, and follow classroom and bus safety rules. Leave applications should go through the class teacher / office. Mobile phones and prohibited items are not allowed without permission. Serious misconduct is handled under school discipline policy.',
-      },
-    ],
+    intro: 'Official school rules for timings, attendance, fees, transport, discipline, examinations, and parent meetings. Please also check Fee Notices and the school portal for current circulars.',
+    sections: [],
   },
   'fees/transport': {
     title: 'Transport Information',
