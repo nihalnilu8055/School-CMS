@@ -77,7 +77,9 @@ export const NoticesManager: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-2xl font-bold font-heading text-[#005530]">Notices Manager</h2>
-          <p className="text-xs text-slate-600 mt-1">Create, pin, and archive general, fee, academic, and exam notices.</p>
+          <p className="text-xs text-slate-600 mt-1 max-w-2xl">
+            Create, pin, and archive notices. Attachments upload to the server and notices are published for every browser/device. Parents can use View Notice or Download on the public Notices page.
+          </p>
         </div>
         <button
           onClick={openAdd}

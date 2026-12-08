@@ -88,7 +88,17 @@ async function handleUpload(req: IncomingMessage, res: ServerResponse, uploadsDi
   });
 }
 
-/** Local Vite middleware for activity photo uploads and folder JSON. */
+function readJsonFile(filePath: string): unknown[] {
+  if (!existsSync(filePath)) return [];
+  try {
+    const parsed = JSON.parse(readFileSync(filePath, 'utf8'));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+/** Local Vite middleware for uploads + activity/notice JSON persistence. */
 export function viteCmsApi(): Plugin {
   return {
     name: 'vite-cms-api',
@@ -97,6 +107,7 @@ export function viteCmsApi(): Plugin {
       const uploadsDir = join(root, 'public', 'uploads');
       const dataDir = join(root, 'public', 'data');
       const foldersFile = join(dataDir, 'activity-folders.json');
+      const noticesFile = join(dataDir, 'notices.json');
       mkdirSync(uploadsDir, { recursive: true });
       mkdirSync(dataDir, { recursive: true });
 
@@ -112,13 +123,7 @@ export function viteCmsApi(): Plugin {
             (url === '/api/public/activity-folders' || url === '/api/activity-folders.php') &&
             req.method === 'GET'
           ) {
-            if (!existsSync(foldersFile)) return sendJson(res, 200, []);
-            try {
-              const parsed = JSON.parse(readFileSync(foldersFile, 'utf8'));
-              return sendJson(res, 200, Array.isArray(parsed) ? parsed : []);
-            } catch {
-              return sendJson(res, 200, []);
-            }
+            return sendJson(res, 200, readJsonFile(foldersFile));
           }
 
           if (
@@ -135,6 +140,30 @@ export function viteCmsApi(): Plugin {
               return sendJson(res, 400, { message: 'Invalid JSON body' });
             }
             writeFileSync(foldersFile, JSON.stringify(parsed, null, 2));
+            return sendJson(res, 200, { success: true, count: parsed.length });
+          }
+
+          if (
+            (url === '/api/public/notices' || url === '/api/notices.php') &&
+            req.method === 'GET'
+          ) {
+            return sendJson(res, 200, readJsonFile(noticesFile));
+          }
+
+          if (
+            (
+              url === '/api/admin/notices' ||
+              url === '/api/public/notices' ||
+              url === '/api/notices.php'
+            ) &&
+            (req.method === 'POST' || req.method === 'PUT')
+          ) {
+            const raw = await readBody(req);
+            const parsed = JSON.parse(raw.toString('utf8') || 'null');
+            if (!Array.isArray(parsed)) {
+              return sendJson(res, 400, { message: 'Invalid JSON body' });
+            }
+            writeFileSync(noticesFile, JSON.stringify(parsed, null, 2));
             return sendJson(res, 200, { success: true, count: parsed.length });
           }
         } catch (err) {

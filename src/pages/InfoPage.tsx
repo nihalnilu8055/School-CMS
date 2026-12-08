@@ -368,7 +368,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({ slug }) => {
                       </div>
                     </div>
                     <a
-                      href="/notices/31_10_2026_ADMISSION.pdf"
+                      href="/circulars/31_10_2026_ADMISSION.pdf"
                       download="31_10_2026_ADMISSION.pdf"
                       className="shrink-0 inline-flex items-center justify-center gap-2 bg-[#005530] text-white text-sm font-semibold px-5 py-3 rounded-xl hover:bg-[#004428] transition-colors"
                     >
@@ -535,7 +535,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({ slug }) => {
                       View required documents
                     </button>
                     <a
-                      href="/notices/31_10_2026_ADMISSION.pdf"
+                      href="/circulars/31_10_2026_ADMISSION.pdf"
                       download="31_10_2026_ADMISSION.pdf"
                       className="inline-flex items-center justify-center gap-2 border border-[#b7d0c4] text-[#005530] px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-[#e6f0eb] transition-colors"
                     >

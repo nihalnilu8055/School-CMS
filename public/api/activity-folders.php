@@ -38,9 +38,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' || $_SERVER['REQUEST_METHOD'] === 'PUT
     echo json_encode(['message' => 'Invalid JSON body']);
     exit;
   }
-  if (!file_put_contents($dataFile, json_encode($decoded, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES))) {
+  if (file_put_contents($dataFile, json_encode($decoded, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) === false) {
     http_response_code(500);
-    echo json_encode(['message' => 'Unable to save activity folders']);
+    echo json_encode(['message' => 'Unable to save activity folders. Check that /data is writable on the server.']);
     exit;
   }
   echo json_encode(['success' => true, 'count' => count($decoded)]);

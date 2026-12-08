@@ -15,23 +15,23 @@ import {
 } from '../services/api';
 import { buildInitialSiteGalleries, buildInitialSiteImages, SITE_IMAGE_PLACEMENTS } from '../data/siteImagePlacements';
 import { INITIAL_ACTIVITY_FOLDERS } from '../data/activityFolders';
-import { fetchActivityFolders, fetchPublicContent, saveActivityFolders } from '../services/backend';
+import {
+  fetchActivityFolders,
+  fetchNotices,
+  fetchPublicContent,
+  saveActivityFolders,
+  saveNotices,
+} from '../services/backend';
+import {
+  catalogScoreFolders,
+  catalogScoreNotices,
+  mergeActivityFolders,
+  mergeNotices,
+  sanitizeActivityFolders,
+  sanitizeNotices,
+} from '../utils/cmsSync';
 
-const STORAGE_PREFIX = 'school_cms_v31_';
-
-const durableMediaUrl = (url?: string) => {
-  if (!url || url.startsWith('data:')) return '';
-  return url;
-};
-
-const sanitizeActivityFolders = (folders: ActivityFolder[]): ActivityFolder[] =>
-  folders.map((folder) => ({
-    ...folder,
-    cover_image: durableMediaUrl(folder.cover_image) || durableMediaUrl(folder.photos?.[0]?.url) || '',
-    photos: (folder.photos || [])
-      .map((photo) => ({ ...photo, url: durableMediaUrl(photo.url) }))
-      .filter((photo) => Boolean(photo.url)),
-  }));
+const STORAGE_PREFIX = 'school_cms_v32_';
 
 interface SiteContextType {
   settings: SiteSettings;
@@ -144,6 +144,8 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const usePersistentState = <T,>(key: string, initial: T): [T, React.Dispatch<React.SetStateAction<T>>] => {
     const [state, setState] = useState<T>(() => {
       const saved = localStorage.getItem(`${STORAGE_PREFIX}${key}`)
+        ?? localStorage.getItem(`school_cms_v31_${key}`)
+        ?? localStorage.getItem(`school_cms_v30_${key}`)
         ?? localStorage.getItem(`school_cms_v29_${key}`);
       if (!saved) return initial;
       try {
@@ -178,7 +180,7 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [roles] = usePersistentState<Role[]>('roles', INITIAL_ROLES);
   const [pages, setPages] = usePersistentState<Page[]>('pages', INITIAL_PAGES);
   const [menus, setMenus] = usePersistentState<MenuItem[]>('menus', INITIAL_MENUS);
-  const [notices, setNotices] = usePersistentState<Notice[]>('notices', INITIAL_NOTICES);
+  const [notices, setNoticesRaw] = usePersistentState<Notice[]>('notices', INITIAL_NOTICES);
   const [content, setContent] = usePersistentState<FrontendContent>('frontend_content', INITIAL_CONTENT);
   const [siteImages, setSiteImages] = usePersistentState<Record<string, SiteImageValue>>(
     'site_images',
@@ -193,6 +195,7 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
     INITIAL_ACTIVITY_FOLDERS
   );
   const [activityFoldersReady, setActivityFoldersReady] = useState(false);
+  const [noticesReady, setNoticesReady] = useState(false);
 
   const setActivityFolders: React.Dispatch<React.SetStateAction<ActivityFolder[]>> = (value) => {
     setActivityFoldersRaw((prev) => {
@@ -201,25 +204,65 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
     });
   };
 
+  const setNotices: React.Dispatch<React.SetStateAction<Notice[]>> = (value) => {
+    setNoticesRaw((prev) => {
+      const next = typeof value === 'function' ? value(prev) : value;
+      return sanitizeNotices(next);
+    });
+  };
+
   useEffect(() => {
     setActivityFoldersRaw((prev) => sanitizeActivityFolders(prev));
+    setNoticesRaw((prev) => sanitizeNotices(prev));
   }, []);
 
   useEffect(() => {
     let cancelled = false;
-    fetchActivityFolders()
-      .then((remote) => {
+    (async () => {
+      try {
+        const remote = await fetchActivityFolders();
         if (cancelled) return;
-        if (remote && remote.length > 0) {
-          setActivityFoldersRaw(sanitizeActivityFolders(remote));
-        }
-      })
-      .catch(() => {
+        setActivityFoldersRaw((local) => {
+          const merged = sanitizeActivityFolders(
+            mergeActivityFolders(sanitizeActivityFolders(local), sanitizeActivityFolders(remote || []))
+          );
+          if (catalogScoreFolders(merged) > catalogScoreFolders(remote || [])) {
+            void saveActivityFolders(merged);
+          }
+          return merged;
+        });
+      } catch {
         /* Keep local folders if the API is offline. */
-      })
-      .finally(() => {
+      } finally {
         if (!cancelled) setActivityFoldersReady(true);
-      });
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const remote = await fetchNotices();
+        if (cancelled) return;
+        setNoticesRaw((local) => {
+          const merged = sanitizeNotices(
+            mergeNotices(sanitizeNotices(local), sanitizeNotices(remote || []))
+          );
+          if (catalogScoreNotices(merged) > catalogScoreNotices(remote || [])) {
+            void saveNotices(merged);
+          }
+          return merged;
+        });
+      } catch {
+        /* Keep local notices if the API is offline. */
+      } finally {
+        if (!cancelled) setNoticesReady(true);
+      }
+    })();
     return () => {
       cancelled = true;
     };
@@ -229,10 +272,27 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (!activityFoldersReady) return;
     const durable = sanitizeActivityFolders(activityFolders);
     const timer = window.setTimeout(() => {
-      void saveActivityFolders(durable);
+      void saveActivityFolders(durable).then((ok) => {
+        if (!ok) {
+          console.warn('[CMS] Could not publish activity folders to server. Check /data write permissions.');
+        }
+      });
     }, 400);
     return () => window.clearTimeout(timer);
   }, [activityFolders, activityFoldersReady]);
+
+  useEffect(() => {
+    if (!noticesReady) return;
+    const durable = sanitizeNotices(notices);
+    const timer = window.setTimeout(() => {
+      void saveNotices(durable).then((ok) => {
+        if (!ok) {
+          console.warn('[CMS] Could not publish notices to server. Check /data write permissions.');
+        }
+      });
+    }, 400);
+    return () => window.clearTimeout(timer);
+  }, [notices, noticesReady]);
 
   useEffect(() => {
     setPages((prev) => {

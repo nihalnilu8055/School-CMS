@@ -364,7 +364,7 @@ export const ActivityFoldersManager: React.FC = () => {
         <div>
           <h2 className="text-2xl font-bold font-heading text-[#005530]">Activity Folders</h2>
           <p className="text-xs text-slate-600 mt-1 max-w-2xl">
-            Create a folder for each event (example: HAPPY FAMILY DAY), choose Primary / Junior / Senior, then upload photos into that folder. Website shows folders first; opening a folder shows its photos.
+            Create a folder for each event (example: National Day), choose Primary / Junior / Senior, then upload photos into that folder. Folders and photos are published to the server so parents see them on every device. Keep cPanel <code className="text-[10px]">/data</code> and <code className="text-[10px]">/uploads</code> writable.
           </p>
         </div>
         <button

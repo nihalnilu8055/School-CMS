@@ -9,6 +9,7 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const activityFoldersFile = path.join(__dirname, '../data/activity-folders.json');
+const noticesFile = path.join(__dirname, '../data/notices.json');
 
 const router = Router();
 
@@ -91,6 +92,19 @@ router.post('/activity-folders', (req, res) => {
     res.json({ success: true, count: req.body.length });
   } catch (err) {
     res.status(500).json({ message: 'Unable to save activity folders' });
+  }
+});
+
+router.post('/notices', (req, res) => {
+  try {
+    if (!Array.isArray(req.body)) {
+      return res.status(400).json({ message: 'Invalid JSON body' });
+    }
+    fs.mkdirSync(path.dirname(noticesFile), { recursive: true });
+    fs.writeFileSync(noticesFile, JSON.stringify(req.body, null, 2));
+    res.json({ success: true, count: req.body.length });
+  } catch (err) {
+    res.status(500).json({ message: 'Unable to save notices' });
   }
 });
 
