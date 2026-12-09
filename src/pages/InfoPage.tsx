@@ -1050,7 +1050,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({ slug }) => {
               <div>
                 <h3 className="text-xl font-bold font-heading">Have specific questions about {title}?</h3>
                 <p className="text-xs text-[#b7d0c4] mt-1 max-w-md">
-                  Our administrative desk is available Monday through Friday from 8:00 AM to 3:00 PM to assist you.
+                  Our administrative desk is available Monday through Thursday from 8:00 AM to 1:30 PM to assist you.
                 </p>
               </div>
               <button

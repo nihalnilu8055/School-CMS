@@ -17,7 +17,7 @@ export const INITIAL_SETTINGS: SiteSettings = {
   phone: "+971 6 558 2071",
   email: "reception@ibnseenaschool.net",
   website: "https://ibnseenaschool.net",
-  working_hours: "Monday to Thursday",
+  working_hours: "Monday through Thursday from 8:00 AM to 1:30 PM",
   google_map_embed: "https://maps.google.com/maps?q=8CPJ%2BX68+Ibn+Seena+English+High+School+Al+Shahba+Mughaider+Suburb+Sharjah&z=17&output=embed",
   google_maps_url: "https://www.google.com/maps/search/?api=1&query=8CPJ%2BX68+Ibn+Seena+English+High+School+Al+Shahba+Mughaider+Suburb+Sharjah",
   social_links: {

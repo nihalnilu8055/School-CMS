@@ -112,7 +112,7 @@ export const PAGE_CONTENT: Record<string, InfoPageContent> = {
     sections: [
       {
         heading: 'Regular school hours',
-        body: 'Monday to Thursday: 7:45 AM – 2:15 PM. Friday: 7:45 AM – 11:45 AM. The school office stays open until 3:00 PM on weekdays for parent enquiries, certificates, and fee queries.',
+        body: 'Monday to Thursday: 7:45 AM – 2:15 PM. Friday: 7:45 AM – 11:45 AM. The administrative desk is available Monday through Thursday from 8:00 AM to 1:30 PM for parent enquiries, certificates, and fee queries.',
       },
       {
         heading: 'Period timetable (demo)',

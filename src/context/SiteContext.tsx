@@ -31,7 +31,7 @@ import {
   sanitizeNotices,
 } from '../utils/cmsSync';
 
-const STORAGE_PREFIX = 'school_cms_v32_';
+const STORAGE_PREFIX = 'school_cms_v33_';
 
 interface SiteContextType {
   settings: SiteSettings;
@@ -144,6 +144,7 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const usePersistentState = <T,>(key: string, initial: T): [T, React.Dispatch<React.SetStateAction<T>>] => {
     const [state, setState] = useState<T>(() => {
       const saved = localStorage.getItem(`${STORAGE_PREFIX}${key}`)
+        ?? localStorage.getItem(`school_cms_v32_${key}`)
         ?? localStorage.getItem(`school_cms_v31_${key}`)
         ?? localStorage.getItem(`school_cms_v30_${key}`)
         ?? localStorage.getItem(`school_cms_v29_${key}`);
@@ -163,6 +164,14 @@ export const SiteProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const [settings, setSettings] = usePersistentState<SiteSettings>('settings', INITIAL_SETTINGS);
+
+  // Keep public office hours aligned with the current school desk schedule.
+  useEffect(() => {
+    const hours = settings.working_hours || '';
+    if (!hours.includes('1:30 PM') || hours.includes('Friday') || hours.includes('3:00 PM')) {
+      setSettings((prev) => ({ ...prev, working_hours: INITIAL_SETTINGS.working_hours }));
+    }
+  }, []);
   const [seo, setSeo] = usePersistentState<SeoSettings>('seo', INITIAL_SEO);
   const [banners, setBanners] = usePersistentState<BannerSlide[]>('banners', INITIAL_BANNERS);
   const [departments, setDepartments] = usePersistentState<Department[]>('departments', INITIAL_DEPARTMENTS);
