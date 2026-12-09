@@ -11,7 +11,6 @@ import {
 import { PageHero } from '../components/public/PageHero';
 import { ActivityFoldersView } from '../components/public/ActivityFoldersView';
 import { SafeImage } from '../components/common/SafeImage';
-import { NewsItem } from '../types';
 import {
   ArrowRight,
   Clock,
@@ -34,7 +33,6 @@ import {
   Zap,
   Check,
   UserCheck,
-  Newspaper
 } from 'lucide-react';
 
 interface InfoPageProps {
@@ -70,146 +68,6 @@ const ROUTE_HERO_IMAGES: Record<string, string> = {
   'alumni/ex-students': '/images/classroom-2.jpg',
 };
 
-// Route-specific blog highlights (ensures a DIFFERENT blog is shown on right sidebar per page)
-const ROUTE_BLOG_MAPPING: Record<string, Partial<NewsItem>> = {
-  about: {
-    id: 101,
-    title: 'Ibn Seena Students Awarded 1st Prize at National Science Olympiad',
-    category_name: 'Academics & Research',
-    featured_image: '/images/lab.jpg',
-    excerpt: 'Our high school science team secured 1st place with their solar microgrid project.',
-    publish_date: '2026-09-28T10:00:00.000Z'
-  },
-  'about/mission': {
-    id: 102,
-    title: 'Nurturing Moral and Intellectual Wisdom for the Greater Good',
-    category_name: 'School Philosophy',
-    featured_image: '/images/students.jpg',
-    excerpt: 'How our holistic curriculum prepares students for real-world leadership and community service.',
-    publish_date: '2026-09-25T09:00:00.000Z'
-  },
-  'about/timing': {
-    id: 103,
-    title: 'Morning Assembly & Timetable Adjustments for Winter Term',
-    category_name: 'Campus Life',
-    featured_image: '/images/hallway.jpg',
-    excerpt: 'Key details regarding gate arrival times, assembly lines, and Friday early dismissal.',
-    publish_date: '2026-09-22T08:00:00.000Z'
-  },
-  'about/curriculum': {
-    id: 104,
-    title: 'Reading Week Turns Library into an Interactive Story Village',
-    category_name: 'Academics',
-    featured_image: '/images/library.jpg',
-    excerpt: 'Primary classes spent five days with guest authors, book talks, and quiet reading corners.',
-    publish_date: '2026-09-12T08:30:00.000Z'
-  },
-  'about/assessments': {
-    id: 105,
-    title: 'Grade 10 & 12 External Examination Preparation Benchmarks',
-    category_name: 'Academics',
-    featured_image: '/images/classroom-2.jpg',
-    excerpt: 'Guidance and revision schedules for upcoming board practicals and international assessments.',
-    publish_date: '2026-09-08T11:00:00.000Z'
-  },
-  'about/policies': {
-    id: 106,
-    title: 'Updated Campus Safeguarding & Student Wellbeing Guidelines',
-    category_name: 'Policies',
-    featured_image: '/images/campus.jpg',
-    excerpt: 'Reinforcing our commitment to child protection, respectful behavior, and safety on campus.',
-    publish_date: '2026-09-02T10:00:00.000Z'
-  },
-  admissions: {
-    id: 107,
-    title: 'Admissions Open for Academic Year 2026–2027',
-    category_name: 'Admissions Spotlight',
-    featured_image: '/images/classroom.jpg',
-    excerpt: 'Enrolment details, available seats, and document requirements for new applicant families.',
-    publish_date: '2026-09-30T10:00:00.000Z'
-  },
-  'admissions/process': {
-    id: 108,
-    title: 'Friendly Placement Interaction Guide for New Parents',
-    category_name: 'Admissions Spotlight',
-    featured_image: '/images/classroom.jpg',
-    excerpt: 'What to expect during your child’s informal readiness review at our admissions desk.',
-    publish_date: '2026-09-26T09:00:00.000Z'
-  },
-  'admissions/register': {
-    id: 109,
-    title: 'Online Application Portal Now Active for Fast-Track Enquiries',
-    category_name: 'Admissions Spotlight',
-    featured_image: '/images/computers.jpg',
-    excerpt: 'Submit child registration online and receive your placement slot within 2 working days.',
-    publish_date: '2026-09-24T12:00:00.000Z'
-  },
-  'admissions/vacancies': {
-    id: 110,
-    title: 'Mid-Term Grade Seat Availability & Waitlist Circular',
-    category_name: 'Admissions Spotlight',
-    featured_image: '/images/campus.jpg',
-    excerpt: 'Check current seat openings across KG 1 to Grade 11 and sibling priority rules.',
-    publish_date: '2026-09-20T08:00:00.000Z'
-  },
-  information: {
-    id: 111,
-    title: 'Art Studio Exhibits Student Work for Parents’ Evening',
-    category_name: 'Campus Life',
-    featured_image: '/images/art.jpg',
-    excerpt: 'Paintings, clay models, and calligraphy from Grades 3 to 12 are on display in the atrium.',
-    publish_date: '2026-08-29T10:00:00.000Z'
-  },
-  'information/calendar': {
-    id: 112,
-    title: 'Annual Academic Calendar & Key Holiday Dates 2026–2027',
-    category_name: 'General Info',
-    featured_image: '/images/campus.jpg',
-    excerpt: 'Plan ahead for term dates, exam windows, National Day celebrations, and sports meets.',
-    publish_date: '2026-09-15T10:00:00.000Z'
-  },
-  'information/assembly': {
-    id: 113,
-    title: 'Student Leadership Prefect Installation Ceremony',
-    category_name: 'Campus Life',
-    featured_image: '/images/campus.jpg',
-    excerpt: 'Newly elected student council members lead their first morning assembly and pledge service.',
-    publish_date: '2026-09-10T09:00:00.000Z'
-  },
-  'information/activities': {
-    id: 114,
-    title: 'Football Team Opens the Season with a 3–1 Home Victory',
-    category_name: 'Sports & Athletics',
-    featured_image: '/images/soccer.jpg',
-    excerpt: 'Senior boys squad started the interschool league with an energetic home win.',
-    publish_date: '2026-08-22T16:00:00.000Z'
-  },
-  'fees/structure': {
-    id: 115,
-    title: 'Accounts Desk Circular: Term Instalments & Online Payment',
-    category_name: 'Fee Notice',
-    featured_image: '/images/computers.jpg',
-    excerpt: 'Guidelines on settling term tuition, sibling discounts, and digital receipts.',
-    publish_date: '2026-09-18T10:00:00.000Z'
-  },
-  'fees/transport': {
-    id: 116,
-    title: 'School Bus Supervised Fleet Safety & Route Upgrades',
-    category_name: 'Transport Notice',
-    featured_image: '/images/school-bus.jpg',
-    excerpt: 'New bus stops added across Riverside and North Campus loops with full conductor supervision.',
-    publish_date: '2026-09-14T09:00:00.000Z'
-  },
-  alumni: {
-    id: 117,
-    title: 'Alumni Spotlight: Graduating Cohort Excel in Universities Worldwide',
-    category_name: 'School Alumni',
-    featured_image: '/images/students.jpg',
-    excerpt: 'Ibn Seena alumni share stories of medical, engineering, and civic accomplishments.',
-    publish_date: '2026-09-01T10:00:00.000Z'
-  }
-};
-
 const go = (tab: string) => {
   window.history.pushState({}, '', `/${tab}`);
   window.dispatchEvent(new PopStateEvent('popstate'));
@@ -217,7 +75,7 @@ const go = (tab: string) => {
 };
 
 export const InfoPage: React.FC<InfoPageProps> = ({ slug }) => {
-  const { pages, menus, events, news, settings, siteImages } = useSite();
+  const { pages, menus, events, settings, siteImages } = useSite();
   const cmsPage = pages.find((page) => page.slug === slug);
   const fallback = PAGE_CONTENT[slug];
   const isLive = Boolean(cmsPage?.is_published) || (!cmsPage && Boolean(fallback)) || slug.startsWith('information/activities/');
@@ -242,21 +100,6 @@ export const InfoPage: React.FC<InfoPageProps> = ({ slug }) => {
     slug === 'information/activities/primary' ||
     slug === 'information/activities/junior' ||
     slug === 'information/activities/senior';
-
-  // Select 1 SPECIFIC/DIFFERENT blog for the right sidebar based on current route
-  const publishedNews = news.filter((n) => n.status === 'published');
-  const routeBlogFallback = ROUTE_BLOG_MAPPING[slug];
-  
-  // Pick distinct published news or route-specific blog
-  const sidebarBlogIndex = Math.abs(slug.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0)) % (publishedNews.length || 1);
-  const activeSidebarBlog = publishedNews[sidebarBlogIndex] || routeBlogFallback || {
-    id: 999,
-    title: `Latest Updates from ${title}`,
-    category_name: 'School News',
-    featured_image: heroImage,
-    excerpt: `Discover the latest academic highlights, campus events, and news related to ${title.toLowerCase()}.`,
-    publish_date: new Date().toISOString()
-  };
 
   const seedHtml =
     fallback?.sections
@@ -1053,16 +896,16 @@ export const InfoPage: React.FC<InfoPageProps> = ({ slug }) => {
                   Our administrative desk is available Monday through Thursday from 8:00 AM to 1:30 PM to assist you.
                 </p>
               </div>
-              <button
-                onClick={() => go('contact')}
+              <a
+                href={`mailto:${settings.email || 'reception@ibnseenaschool.net'}`}
                 className="shrink-0 bg-white text-[#005530] px-6 py-3 rounded-2xl font-bold text-sm hover:bg-[#e6f0eb] transition-all shadow-sm flex items-center gap-2"
               >
                 Contact Admissions <ArrowRight className="w-4 h-4" />
-              </button>
+              </a>
             </div>
           </article>
 
-          {/* Sidebar Navigation & RIGHT SIDE 1 MODERN BLOG CARD MODEL */}
+          {/* Sidebar Navigation */}
           <aside className="lg:col-span-4 space-y-6">
             
             {/* Sub-menu Quick Navigation */}
@@ -1101,53 +944,6 @@ export const InfoPage: React.FC<InfoPageProps> = ({ slug }) => {
               </div>
             ) : null}
 
-            {/* EXACTLY 1 MODERN BLOG CARD ON THE RIGHT SIDEBAR (Customized per Page) */}
-            <div className="rounded-3xl bg-white border border-slate-100 p-6 shadow-sm hover:shadow-md transition-all space-y-4 group">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#004428] flex items-center gap-1.5">
-                  <Newspaper className="w-4 h-4 text-[#005530]" /> Featured School Blog
-                </span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#d4e8dc] text-[#003822]">
-                  {activeSidebarBlog.category_name || 'Blog'}
-                </span>
-              </div>
-
-              {/* Single Blog Modern Visual Container */}
-              <div
-                onClick={() => go('news')}
-                className="cursor-pointer space-y-3"
-              >
-                <div className="h-44 rounded-2xl overflow-hidden relative bg-slate-100">
-                  <SafeImage
-                    src={activeSidebarBlog.featured_image || heroImage}
-                    alt={activeSidebarBlog.title || title}
-                    type="news"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute top-3 left-3 bg-[#005530]/90 backdrop-blur-xs text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1">
-                    <Calendar className="w-3 h-3 text-[#8fceb0]" />
-                    {new Date(activeSidebarBlog.publish_date || Date.now()).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
-                  </div>
-                </div>
-
-                <div>
-                  <h4 className="font-heading font-bold text-base text-[#005530] leading-snug group-hover:text-[#003822] transition-colors">
-                    {activeSidebarBlog.title}
-                  </h4>
-                  <p className="text-xs text-slate-500 mt-2 line-clamp-2 leading-relaxed">
-                    {activeSidebarBlog.excerpt}
-                  </p>
-                </div>
-              </div>
-
-              <button
-                onClick={() => go('news')}
-                className="w-full text-center bg-[#005530] hover:bg-[#004428] text-white font-bold text-xs py-3 rounded-xl transition-colors flex items-center justify-center gap-2 shadow-2xs"
-              >
-                Read Full Blog Story <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-
             {/* Quick School Contact Desk Card */}
             <div className="rounded-3xl bg-white border border-slate-100 p-6 shadow-sm space-y-4">
               <h3 className="font-heading font-bold text-base text-[#005530] flex items-center gap-2">
@@ -1174,12 +970,12 @@ export const InfoPage: React.FC<InfoPageProps> = ({ slug }) => {
               </div>
 
               <div className="pt-2">
-                <button
-                  onClick={() => go('contact')}
-                  className="w-full text-center bg-slate-100 hover:bg-[#e6f0eb] text-[#005530] font-bold text-xs py-3 rounded-xl transition-colors"
+                <a
+                  href={`mailto:${settings.email || 'reception@ibnseenaschool.net'}`}
+                  className="block w-full text-center bg-slate-100 hover:bg-[#e6f0eb] text-[#005530] font-bold text-xs py-3 rounded-xl transition-colors"
                 >
                   Send Online Enquiry
-                </button>
+                </a>
               </div>
             </div>
 

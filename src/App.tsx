@@ -8,8 +8,6 @@ import { HomePage } from './pages/HomePage';
 import { AboutUsPage } from './pages/AboutUsPage';
 import { AcademicsPage } from './pages/AcademicsPage';
 import { StaffPage } from './pages/StaffPage';
-import { NewsPage } from './pages/NewsPage';
-import { NewsDetailPage } from './pages/NewsDetailPage';
 import { GalleryPage } from './pages/GalleryPage';
 import { ContactPage } from './pages/ContactPage';
 import { AdminLoginPage } from './pages/AdminLoginPage';
@@ -19,7 +17,6 @@ import { InfoPage } from './pages/InfoPage';
 import { NoticesPage } from './pages/NoticesPage';
 import { FacilitiesPage } from './pages/FacilitiesPage';
 import { PAGE_CONTENT } from './data/pageContent';
-import { NewsItem } from './types';
 import { useSite } from './context/SiteContext';
 import { SeoHead } from './components/common/SeoHead';
 import { SOFT_LAUNCH, isLivePublicTab, toLiveTab } from './data/livePages';
@@ -28,25 +25,28 @@ const getTabFromPath = (): string => {
   const path = window.location.pathname.toLowerCase().replace(/^\//, '');
   if (path.includes('admin')) return 'admin';
   if (!path) return 'home';
+  // Blog/news pages are retired for now.
+  if (path === 'news' || path.startsWith('news/')) return 'home';
   return toLiveTab(path);
 };
 
 const MainAppContent: React.FC = () => {
   const [currentTab, setCurrentTabState] = useState<string>(getTabFromPath());
-  const [selectedNewsItem, setSelectedNewsItem] = useState<NewsItem | null>(null);
   const [isAdmissionModalOpen, setIsAdmissionModalOpen] = useState<boolean>(false);
   const { isAuthenticated } = useAuth();
   const { pages } = useSite();
 
   const navigateTab = (tab: string) => {
-    const nextTab = toLiveTab(tab);
+    const requested = tab === 'news' || tab === 'news_detail' || tab.startsWith('news/') ? 'home' : tab;
+    const nextTab = toLiveTab(requested);
     setCurrentTabState(nextTab);
     let targetPath = '/';
     if (nextTab === 'admin') {
       const path = window.location.pathname.toLowerCase();
       targetPath = path.includes('admin-portal') ? '/admin-portal' : '/admin';
+    } else if (nextTab !== 'home') {
+      targetPath = `/${nextTab}`;
     }
-    else if (nextTab !== 'home' && nextTab !== 'news_detail') targetPath = `/${nextTab}`;
     if (window.location.pathname !== targetPath) {
       window.history.pushState({}, '', targetPath);
     }
@@ -69,18 +69,11 @@ const MainAppContent: React.FC = () => {
     }
   }, []);
 
-  const handleSelectNewsItem = (item: NewsItem) => {
-    setSelectedNewsItem(item);
-    navigateTab('news_detail');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   const renderContent = () => {
     if (SOFT_LAUNCH && !isLivePublicTab(currentTab)) {
       return (
         <HomePage
           setCurrentTab={navigateTab}
-          onSelectNewsItem={handleSelectNewsItem}
           onOpenAdmissionModal={() => setIsAdmissionModalOpen(true)}
         />
       );
@@ -91,7 +84,6 @@ const MainAppContent: React.FC = () => {
         return (
           <HomePage
             setCurrentTab={navigateTab}
-            onSelectNewsItem={handleSelectNewsItem}
             onOpenAdmissionModal={() => setIsAdmissionModalOpen(true)}
           />
         );
@@ -120,17 +112,6 @@ const MainAppContent: React.FC = () => {
       case 'staff':
       case 'about/staff':
         return <StaffPage />;
-      case 'news':
-        return <NewsPage onSelectNewsItem={handleSelectNewsItem} />;
-      case 'news_detail':
-        return selectedNewsItem ? (
-          <NewsDetailPage
-            newsItem={selectedNewsItem}
-            onBack={() => navigateTab('news')}
-          />
-        ) : (
-          <NewsPage onSelectNewsItem={handleSelectNewsItem} />
-        );
       case 'gallery':
         return <GalleryPage />;
       case 'contact':
@@ -152,7 +133,6 @@ const MainAppContent: React.FC = () => {
         return (
           <HomePage
             setCurrentTab={navigateTab}
-            onSelectNewsItem={handleSelectNewsItem}
             onOpenAdmissionModal={() => setIsAdmissionModalOpen(true)}
           />
         );

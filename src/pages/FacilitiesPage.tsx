@@ -91,12 +91,12 @@ export const FacilitiesPage: React.FC = () => {
               <p className="text-sm text-white/80 mt-2 leading-relaxed">
                 {mission?.intro || 'Book a short tour to see classrooms, labs, and the library in person.'}
               </p>
-              <button
-                onClick={() => go('contact')}
+              <a
+                href="mailto:reception@ibnseenaschool.net"
                 className="mt-4 inline-flex items-center gap-2 bg-white text-[#005530] font-semibold text-sm px-4 py-2.5 rounded-xl"
               >
                 Contact the office <ArrowRight className="w-4 h-4" />
-              </button>
+              </a>
             </div>
           </aside>
         </div>

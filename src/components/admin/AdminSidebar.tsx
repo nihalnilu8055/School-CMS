@@ -1,8 +1,8 @@
 import React from 'react';
 import { SafeImage } from '../common/SafeImage';
 import { 
-  LayoutDashboard, Menu as MenuIcon, FileText, Image as ImageIcon, 
-  Newspaper, Users, BookOpen, Download, Mail, Settings, 
+  LayoutDashboard, Menu as MenuIcon, FileText, Image as ImageIcon,
+  Users, BookOpen, Download, Mail, Settings,
   Search, ShieldAlert, Sliders, HardDrive, History, LogOut, X, Calendar, Bell, FolderOpen 
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
@@ -30,7 +30,6 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
       items: [
         { key: 'dashboard', label: 'Dashboard Overview', icon: LayoutDashboard },
         { key: 'banners', label: 'Hero Banner Slider', icon: ImageIcon },
-        { key: 'news', label: 'News Management', icon: Newspaper },
         { key: 'notices', label: 'Notices Manager', icon: Bell },
         { key: 'events', label: 'Events Calendar', icon: Calendar },
         { key: 'gallery', label: 'Gallery & Albums', icon: ImageIcon },

@@ -2,22 +2,18 @@ import React from 'react';
 import { HeroSlider } from '../components/public/HeroSlider';
 import { WelcomeSection } from '../components/public/WelcomeSection';
 import { AcademicCalendarHighlight } from '../components/public/AcademicCalendarHighlight';
-import { NewsSection } from '../components/public/NewsSection';
 import { EventsSection } from '../components/public/EventsSection';
 import { PhotoGalleryPreview } from '../components/public/PhotoGalleryPreview';
-import { NewsItem } from '../types';
 import { SOFT_LAUNCH } from '../data/livePages';
 
 interface HomePageProps {
   setCurrentTab: (tab: string) => void;
-  onSelectNewsItem: (item: NewsItem) => void;
   onOpenAdmissionModal: () => void;
 }
 
-export const HomePage: React.FC<HomePageProps> = ({ 
-  setCurrentTab, 
-  onSelectNewsItem, 
-  onOpenAdmissionModal 
+export const HomePage: React.FC<HomePageProps> = ({
+  setCurrentTab,
+  onOpenAdmissionModal,
 }) => {
   return (
     <div className="space-y-0">
@@ -26,7 +22,6 @@ export const HomePage: React.FC<HomePageProps> = ({
       <AcademicCalendarHighlight setCurrentTab={setCurrentTab} />
       {!SOFT_LAUNCH && (
         <>
-          <NewsSection setCurrentTab={setCurrentTab} onSelectNewsItem={onSelectNewsItem} />
           <EventsSection setCurrentTab={setCurrentTab} />
           <PhotoGalleryPreview setCurrentTab={setCurrentTab} />
         </>
