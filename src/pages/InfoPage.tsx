@@ -3,7 +3,11 @@ import { useSite } from '../context/SiteContext';
 import { PAGE_CONTENT } from '../data/pageContent';
 import { relatedNavForSlug, menusToNavGroups, NAV_GROUPS } from '../data/navigation';
 import { HERO_IMAGE_KEYS } from '../data/siteImagePlacements';
-import { SCHOOL_RULES_FOOTER, SCHOOL_RULES_SECTIONS } from '../data/schoolRules';
+import {
+  SCHOOL_RULES_DOCUMENT_TITLE,
+  SCHOOL_RULES_FOOTER,
+  SCHOOL_RULES_SECTIONS,
+} from '../data/schoolRules';
 import { PageHero } from '../components/public/PageHero';
 import { ActivityFoldersView } from '../components/public/ActivityFoldersView';
 import { SafeImage } from '../components/common/SafeImage';
@@ -224,7 +228,11 @@ export const InfoPage: React.FC<InfoPageProps> = ({ slug }) => {
 
   const title = cmsPage?.title || fallback?.title || 'Page';
   const eyebrow = cmsPage?.eyebrow || fallback?.eyebrow || group?.label || 'Ibn Seena English High School';
-  const intro = cmsPage?.intro || fallback?.intro || '';
+  // Fees + Rules seed intros win over stale CMS localStorage copy.
+  const intro =
+    slug === 'fees' || slug === 'fees/rules'
+      ? (fallback?.intro || '')
+      : (cmsPage?.intro || fallback?.intro || '');
 
   const siteImageUrl = (id: string, fallbackUrl: string) => siteImages[id]?.url || fallbackUrl;
 
@@ -250,10 +258,17 @@ export const InfoPage: React.FC<InfoPageProps> = ({ slug }) => {
     publish_date: new Date().toISOString()
   };
 
+  const seedHtml =
+    fallback?.sections
+      .map((section) =>
+        `${section.heading ? `<h2>${section.heading}</h2>` : ''}<p>${section.body}</p>`,
+      )
+      .join('') || '';
+  // Fees overview main body always uses seed content (client overview copy).
   const html =
-    (cmsPage?.content && cmsPage.content.trim()) ||
-    fallback?.sections.map((section) => `<h2>${section.heading}</h2><p>${section.body}</p>`).join('') ||
-    '';
+    slug === 'fees'
+      ? seedHtml
+      : (cmsPage?.content && cmsPage.content.trim()) || seedHtml;
 
   if (!isLive) {
     return (
@@ -886,30 +901,99 @@ export const InfoPage: React.FC<InfoPageProps> = ({ slug }) => {
                     </div>
                     <div>
                       <h2 className="text-xl font-bold font-heading text-[#005530]">School Rules and Regulations</h2>
-                      <p className="text-xs text-slate-500">Official school rules for families of Ibn Seena English High School</p>
+                      <p className="text-xs text-slate-500">{SCHOOL_RULES_DOCUMENT_TITLE}</p>
                     </div>
                   </div>
 
                   <div className="space-y-4">
                     {SCHOOL_RULES_SECTIONS.map((section) => (
                       <article key={section.id} className="rounded-2xl border border-[#b7d0c4] bg-[#e6f0eb]/35 p-5 sm:p-6">
-                        <h3 className="font-bold font-heading text-[#005530] text-base sm:text-lg">{section.title}</h3>
-                        <ol className="mt-3 space-y-2.5 list-decimal pl-5 text-sm text-slate-700 leading-relaxed">
-                          {section.items.map((item, index) => (
-                            <li key={`${section.id}-${index}`} className="pl-1">{item}</li>
-                          ))}
-                        </ol>
+                        {section.title && (
+                          <h3 className="font-bold font-heading text-[#005530] text-base sm:text-lg">{section.title}</h3>
+                        )}
+                        {section.intro?.map((para) => (
+                          <p key={para.slice(0, 48)} className="text-sm text-slate-700 leading-relaxed mt-3">
+                            {para}
+                          </p>
+                        ))}
+                        {section.table && (
+                          <div className="mt-4 overflow-x-auto rounded-xl border border-[#b7d0c4]">
+                            <table className="w-full min-w-[320px] text-sm text-slate-700 border-collapse">
+                              <thead>
+                                <tr className="bg-[#d4e8dc] text-[#005530]">
+                                  {section.table.headers.map((header) => (
+                                    <th
+                                      key={header}
+                                      className="px-3 py-2.5 text-left font-bold border-b border-[#b7d0c4]"
+                                    >
+                                      {header}
+                                    </th>
+                                  ))}
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {section.table.rows.map((row, rowIndex) => (
+                                  <tr key={`${section.id}-row-${rowIndex}`} className="bg-white even:bg-[#f4faf7]">
+                                    {row.map((cell, cellIndex) => (
+                                      <td
+                                        key={`${section.id}-${rowIndex}-${cellIndex}`}
+                                        className="px-3 py-2 border-t border-[#dce8e2] align-top"
+                                      >
+                                        {cell || '\u00A0'}
+                                      </td>
+                                    ))}
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        )}
+                        {section.afterTable?.map((para) => (
+                          <p key={para.slice(0, 48)} className="text-sm text-slate-700 leading-relaxed mt-3">
+                            {para}
+                          </p>
+                        ))}
+                        {section.bullets && section.bullets.length > 0 && (
+                          <ul className="mt-3 list-disc pl-5 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+                            {section.bullets.map((bullet) => (
+                              <li key={bullet}>{bullet}</li>
+                            ))}
+                          </ul>
+                        )}
+                        {section.items.length > 0 && (
+                          <ol className="mt-3 space-y-2.5 list-decimal pl-5 text-sm text-slate-700 leading-relaxed">
+                            {section.items.map((item, index) => (
+                              <li
+                                key={`${section.id}-${index}`}
+                                className="pl-1"
+                                value={item.n ?? index + 1}
+                              >
+                                <span>{item.text}</span>
+                                {item.bullets && item.bullets.length > 0 && (
+                                  <ul className="mt-2 list-disc pl-5 space-y-1">
+                                    {item.bullets.map((bullet) => (
+                                      <li key={bullet}>{bullet}</li>
+                                    ))}
+                                  </ul>
+                                )}
+                                {item.note && (
+                                  <p className="mt-2 text-sm text-slate-700 font-medium">{item.note}</p>
+                                )}
+                              </li>
+                            ))}
+                          </ol>
+                        )}
                       </article>
                     ))}
                   </div>
 
                   <div className="rounded-2xl border border-[#b7d0c4] bg-white p-5 space-y-2">
                     {SCHOOL_RULES_FOOTER.map((line) => (
-                      <p key={line} className="text-sm font-semibold text-[#005530] leading-relaxed">
+                      <p key={line} className="text-sm font-semibold text-[#005530] leading-relaxed uppercase">
                         {line}
                       </p>
                     ))}
-                    <p className="text-xs text-slate-500 pt-2">— Principal</p>
+                    <p className="text-xs text-slate-500 pt-2">Principal</p>
                   </div>
 
                   <div className="rounded-2xl bg-[#005530] text-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">

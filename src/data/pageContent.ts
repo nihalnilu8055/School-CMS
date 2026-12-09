@@ -303,19 +303,15 @@ export const PAGE_CONTENT: Record<string, InfoPageContent> = {
     intro: 'Fee rules, bus information, and the annual fee structure are published so families can plan with clarity.',
     sections: [
       {
-        heading: 'Three pages in this menu',
-        body: 'Rules and Regulations explain due dates and late fees. Transport Information lists demo routes and safety rules. Fee Structure shows sample tuition and other charges by stage. Official circulars also appear under Fee Notices.',
-      },
-      {
-        heading: 'Accounts desk',
-        body: 'The accounts window is open 8:00 AM to 2:00 PM on working days. Receipts are issued for every payment. For a fee query write to accounts@ibnseena.edu with the student’s name and grade.',
+        heading: '',
+        body: 'Find all essential information about school fees in one place. Parents can access fee payment rules, transport details, the fee structure for each stage and official fee circulars. For assistance with fee-related queries, please contact the Accounts Department at fees@ibnseenaschool.net.',
       },
     ],
   },
   'fees/rules': {
     title: 'Rules and Regulations',
     eyebrow: 'Fees & Transport',
-    intro: 'Official school rules for timings, attendance, fees, transport, discipline, examinations, and parent meetings. Please also check Fee Notices and the school portal for current circulars.',
+    intro: 'Official school rules to be followed by all families.',
     sections: [],
   },
   'fees/transport': {
